@@ -121,5 +121,6 @@ git commint -m "cambios realizados": guardar archivos en el repositorio
 git push origin + nombre de la rama: subir los cambios del github local al remoto
 git pull origin + nombre de la rama: subir cambios del github remoto al local 
 
-Sugerencia: Cuando un compañero haga un cambio suba los archivos al repositorio remoto, tu como usuario tienes que bajar esos repositorios del remoto al local usando git oull origin y la rama que quieras usar.
+Sugerencia: Cuando un compañero haga un cambio suba los archivos al repositorio remoto, tu como usuario tienes que bajar esos repositorios del remoto al local usando git pull origin y la rama que quieras usar.
 
+vfvrebrebefb
