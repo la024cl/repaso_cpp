@@ -109,4 +109,21 @@ Con esto, VS Code queda listo para escribir, compilar y ejecutar código en C++ 
 Desde la terminal integrada de VS Code (Ctrl + `), usa la siguiente línea para compilar cualquier archivo .cpp:
    g++ --version
 
+## Expliciacion git - visual 
+
 ![13](image-12.png)
+
+ojo: siempre para que estas funciones sirvan que en tu terminal estes dentro de la carpeta del repositorio
+
+git switch : para navegar a otra rama
+git add . : para añadir cambios
+git commit -m y comentar lo que se realizo
+git push origin (nombre de la rama): para enviar los cambios al repositorio remoto (online), y se mueven segun la rama que se escoge 
+cd: para moverse entre carpetas
+crear carpeta mkdir y nombre de la carpeta y  cd entrar a la carpeta 
+
+![1](image.png)
+
+rm -r : borrar carpetas
+
+ 
