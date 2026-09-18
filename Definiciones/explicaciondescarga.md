@@ -111,15 +111,20 @@ Desde la terminal integrada de VS Code (Ctrl + `), usa la siguiente línea para 
 
 ![13](image-12.png)
 
-cd + nombre:  navegar en carpetas
-cd .. : salir de la carpeta
-git switch + nombre: entrar a la rama
-git branch + nombre: crear rama
-git add .  : añadir cambios de todos los archivos
-git add (segundo.md): para guardar un ese archivo 
-git commint -m "cambios realizados": guardar archivos en el repositorio 
-git push origin + nombre de la rama: subir los cambios del github local al remoto
-git pull origin + nombre de la rama: subir cambios del github remoto al local 
+
+
+- cd + nombre:  navegar en carpetas
+- cd .. : salir de la carpeta
+
+Lo primero que debe hacerse es usat git pull porque bajo todos los cambios de todas las ramas del github remoto al local
+
+- git switch + nombre: entrar a la rama
+- git branch + nombre: crear rama
+- git add .  : añadir cambios de todos los archivos
+- git add (segundo.md): para guardar un ese archivo 
+- git commint -m "cambios realizados": guardar archivos en el repositorio 
+- git push origin + nombre de la rama: subir los cambios del github local al remoto
+- git pull origin + nombre de la rama: subir cambios del github remoto al local 
 
 Sugerencia: Cuando un compañero haga un cambio suba los archivos al repositorio remoto, tu como usuario tienes que bajar esos repositorios del remoto al local usando git pull origin y la rama que quieras usar.
 
