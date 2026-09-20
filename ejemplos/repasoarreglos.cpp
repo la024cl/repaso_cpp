@@ -24,12 +24,13 @@
 #include <iostream>
 using namespace std;
 int main(){
-    float numeros [10] = {0.6, 1.8, 3.5, 4.8, 6.6, 4.4, 2.9, 0.3, 5.5, 10.1};
-    cout << "Guardar 10 numeros"<< endl;
-    float multiplicacion = 1; 
-    for (int i = 0; i < 10; i++)
-    multiplicacion = multiplicacion * numeros [i];
-    cout << "La multiplicacion de los numeros es: " << multiplicacion << endl;
-
+    int numeros [5];
+    cout << "digite 5 numeros"<< endl;
+    int suma = 0;
+    for(int i = 0; i < 5; i++){
+        cin >> numeros [i];
+        suma = suma + numeros [i];
+    }
+    cout << "La suma de los numeros es: " << suma << endl;
     return 0;
 }

@@ -122,7 +122,7 @@ Lo primero que debe hacerse es usat git pull porque bajo todos los cambios de to
 - git branch + nombre: crear rama
 - git add .  : añadir cambios de todos los archivos
 - git add (segundo.md): para guardar un ese archivo 
-- git commint -m "cambios realizados": guardar archivos en el repositorio 
+- git commit -m "cambios realizados": guardar archivos en el repositorio 
 - git push origin + nombre de la rama: subir los cambios del github local al remoto
 - git pull origin + nombre de la rama: subir cambios del github remoto al local 
 
