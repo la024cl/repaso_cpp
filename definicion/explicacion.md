@@ -12,10 +12,13 @@ En C++, un flujo se refiere a una secuencia de caracteres que se transfieren ent
 
 ![alt text](image-1.png)
 
+## los modos de apertura de los archivos
+
+
 ## Apuntadores
 
+## size of
 
-size_of
-los modos de apertura de los archivos
-char*
-los modos de posición
+## char*
+
+## los modos de posición
