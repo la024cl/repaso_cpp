@@ -1,15 +1,19 @@
 // ofstream
-#include <iostream>
 #include <fstream>
+#include <iostream>
 
 using namespace std;
 
-int main(){
-    ofstream archivo ("archivo_ls.txt");
-    if (archivo.is_open())
-    {
-        archivo << "me gusta jungkook" << endl;
-        archivo.close();
+int main() {
+    ofstream archivo("archivo_ls.txt");
+
+    if (!archivo) {
+        cerr << "No se pudo abrir el archivo\n";
+        return 1;
     }
-    else cout << "No se pudo abrir el archivo";
+
+    archivo << "me gusta jungkook\n";
+    archivo << "me gusta santigo\n";
+    archivo.close();
+
 }
