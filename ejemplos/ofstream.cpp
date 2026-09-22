@@ -13,7 +13,6 @@ int main() {
     }
 
     archivo << "me gusta jungkook\n";
-    archivo << "me gusta santigo\n";
     archivo.close();
 
 }

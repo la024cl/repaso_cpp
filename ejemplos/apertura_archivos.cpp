@@ -6,10 +6,10 @@
 using namespace std;
 
 int main (){
-    ofstream archivo("hola.txt", ios::out | ios::app);
+    ofstream archivo("hola.txt", ios::out | ios::ate);
 
     if (archivo.is_open()) {
-        archivo << "Hola, como estas." << endl;
+        archivo << "hola mariangel bien o q socia" << endl;
         archivo.close(); // Guarda los datos en el disco
         cout << "Texto guardado con exito." << endl;
     } 
