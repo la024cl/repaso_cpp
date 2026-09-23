@@ -13,12 +13,42 @@ En C++, un flujo se refiere a una secuencia de caracteres que se transfieren ent
 ![alt text](image-1.png)
 
 ## los modos de apertura de los archivos
+¿Por qué utilizar archivos binarios?
+Los archivos binarios ofrecen varias ventajas sobre los archivos de texto:
+✔ Lectura y escritura más rápidas.
+✔ No se requiere conversión entre tipos de datos y texto.
+✔ Adecuados para almacenar datos complejos como imágenes, vídeos y registros de bases de datos.
 
+2. Manejo de archivos en C++
+C++ proporciona la <fstream>biblioteca para el manejo de archivos. Contiene tres clases importantes:
 
-## Apuntadores
+ifstream→ Para leer archivos.
 
-## size of
+ofstream→ Para escribir archivos.
 
-## char*
+fstream→ Tanto para leer como para escribir.
 
+Para trabajar con archivos binarios, utilizamos ios::binaryel modo al abrir un archivo.
+
+Utilizamos esta .write()función para almacenar datos en un archivo binario.
+
+Lectura de datos desde un archivo binario
+Utilizamos esta .read()función para recuperar los datos almacenados.
+
+![alt text](image-3.png)
+
+![alt text](image-4.png)
+
+![alt text](image-5.png)
+
+size of
+La cantidad exacta de bytes que se van a copiar desde esa dirección
+
+ puntero
+ Un puntero es una variable que guarda la dirección de otra variable.
+
+ char*
+Es la dirección donde empieza una tira de bytes
+
+## apuntadores
 ## los modos de posición
