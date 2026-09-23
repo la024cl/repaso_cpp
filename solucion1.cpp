@@ -73,3 +73,93 @@ Avion * buscarAvion(Compania * compania, char * codigoAvion)
 	}
 	return nullptr;
 }
+
+// Agregar un vuelo a un avion 
+void agregarVueloAvion(Compania * compania, char * infoVuelo)
+{
+	char * token;
+	Avion * avion;
+	char codigoAvion[10];
+	Vuelo vuelo;
+	Vuelo * aux;
+	
+	token = strtok(infoVuelo,",");
+	strcpy(codigoAvion,token);
+	token = strtok (NULL, ",");
+	strcpy(vuelo.codigoVuelo,token);
+	token = strtok (NULL, ",");
+	strcpy(vuelo.origen, token);
+	token = strtok (NULL, ",");
+	strcpy(vuelo.destino, token);
+	token = strtok (NULL, ",");
+	strcpy(vuelo.fecha, token);
+	
+	avion = buscarAvion(compania,codigoAvion);
+	if(avion != nullptr)
+	{
+		vuelo.asientos = new Asiento[avion->numAsientos];
+		avion->numVuelos = avion->numVuelos + 1;
+		if(avion->vuelos == nullptr)
+		{
+			avion->vuelos = new Vuelo [avion->numVuelos];
+			*(avion->vuelos+(avion->numVuelos-1))=vuelo;
+		}
+		else
+		{
+			aux = avion->vuelos;
+			avion->vuelos = new Vuelo [avion->numVuelos];
+			for(int i=0; i<avion->numVuelos-1;i++)
+			{
+				*(avion->vuelos+i) = *(aux+i);
+			}
+			*(avion->vuelos+(avion->numVuelos-1))=vuelo;
+			delete [] aux;
+		}
+	}
+}
+
+// Leer el archivo de texto
+void cargarVuelosDesdeArchivo(Compania * compania) {
+    ifstream archivo("vuelos.txt");
+    
+    if (!archivo.is_open()) {
+        cout << "Error al abrir el archivo vuelos.txt" << endl;
+        return;
+    }
+    char linea[200];
+    
+        while (archivo.getline(linea, 200)) {
+			agregarVueloAvion(compania, linea);
+    }
+    archivo.close();
+}
+
+// Generar reporte de vuelos
+void generarReporte(Compania * compania, char * origen)
+{
+    ofstream out("vuelosOrigen.txt");
+    ofstream bin("vuelosOrigen.dat", ios::binary);
+    
+    for(int i = 0; i < compania->numAviones; i++)
+    {
+        Avion * avionActual = compania->aviones + i; 
+    
+        for(int j = 0; j < avionActual->numVuelos; j++)
+        {
+            Vuelo * vueloActual = avionActual->vuelos + j; 
+            
+            if(strcmp(vueloActual->origen, origen) == 0)
+            {
+                out << vueloActual->codigoVuelo << ","
+                    << vueloActual->origen << ","
+                    << vueloActual->destino << ","
+                    << vueloActual->fecha << endl;
+                bin.write((char*)vueloActual, sizeof(Vuelo));
+            }
+        }
+    }
+    
+    out.close();
+    bin.close();
+    cout << "Archivos de texto y binario creados correctamente." << endl;
+}
