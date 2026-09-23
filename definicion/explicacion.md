@@ -12,14 +12,20 @@ En C++, un flujo se refiere a una secuencia de caracteres que se transfieren ent
 
 ![alt text](image-1.png)
 
-## los modos de apertura de los archivos
+## Binarios
 ¿Por qué utilizar archivos binarios?
 Los archivos binarios ofrecen varias ventajas sobre los archivos de texto:
+
+
 ✔ Lectura y escritura más rápidas.
+
+
 ✔ No se requiere conversión entre tipos de datos y texto.
+
+
 ✔ Adecuados para almacenar datos complejos como imágenes, vídeos y registros de bases de datos.
 
-2. Manejo de archivos en C++
+Manejo de archivos en C++
 C++ proporciona la <fstream>biblioteca para el manejo de archivos. Contiene tres clases importantes:
 
 ifstream→ Para leer archivos.
