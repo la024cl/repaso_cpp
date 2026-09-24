@@ -17,6 +17,6 @@ int main() {
     file.read((char*)&s, sizeof(s));
     file.close();
 
-    cout << "Nombre: " << s.nombre << "\nEdad: " << s.edad << "\nNotas: " << s.nota << endl;
+    cout << "Nombre: " << s.nombre << "\nEdad: " << s.edad << "\nNota: " << s.nota << endl;
     return 0;
 }
