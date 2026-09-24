@@ -83,7 +83,7 @@ void agregarVueloAvion(Compania * compania, char * infoVuelo)
 	Vuelo vuelo;
 	Vuelo * aux;
 	
-	token = strtok(infoVuelo,",");
+	token = strtok(infoVuelo,","); // rfogtog, 965795, bogota, rio janeiro, 23/09
 	strcpy(codigoAvion,token);
 	token = strtok (NULL, ",");
 	strcpy(vuelo.codigoVuelo,token);
