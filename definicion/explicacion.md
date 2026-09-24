@@ -58,4 +58,27 @@ Es la dirección donde empieza una tira de bytes
 
 ## apuntadores
 
-## los modos de posición
+Un puntero es una variable que almacena la dirección de memoria de un objeto. Los punteros se usan ampliamente en C y C++ para tres propósitos principales:
+
+para asignar nuevos objetos en el montón,
+para pasar funciones a otras funciones
+para iterar sobre elementos en matrices u otras estructuras de datos.
+
+- & El ampersand: es un operador de C++ y es comúnmente utilizado para los punteros. Este operador nos permite obtener la dirección de memoria de una variable cualquiera y es justo esto (la dirección en memoria) lo que utilizan los punteros para referenciar valores.
+
+- ** El asterisco es, por decirlo de alguna forma, el operador por excelencia de los punteros. SU utilidad radica en que si el valor de dicho apuntador corresponde a una dirección de memoria, el asterisco nos permite resolverla y acceder al valor almacenado allí. 
+
+Un apuntador es únicamente una dirección de memoria (un número) y el asterisco es el que hace la magia de obtener el valor referenciado por dicha dirección.
+
+## explicar
+
+- Comportamiento de strtok: Divide una cadena reemplazando los delimitadores directamente por caracteres '\0', por lo que altera permanentemente la cadena de entrada y no debe usarse sobre literales de solo lectura.
+- Comparar cadenas con ==: Compara las direcciones de memoria de los punteros en lugar de comparar el texto (debe usarse strcmp)
+- Olvidar el terminador '\0': Causa que las funciones sigan leyendo memoria arbitraria adyacente
+- Desbordamiento de buffer (buffer overflow): Intentar escribir más caracteres de los que caben en el buffer destino
+- Truncamiento no terminado en strncpy: Si la cadena de origen es igual o más larga que el límite $n$, strncpy no coloca el terminador nulo al final.
+- Modificar un literal de texto: Los literales (ej. "Hola") se almacenan en zonas de memoria de solo lectura; modificarlos provoca un fallo de segmentación (Bus error).
+- Uso incorrecto de strtok: Ejecutarlo sobre literales rompe el programa, y aplicarlo sobre variables modifica la cadena original sin crear copias.
+- strlen dentro de la condición de un bucle for: Reevalúa y recorre la cadena completa en cada iteración, volviendo el bucle sumamente ineficiente.  
+
+
