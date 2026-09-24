@@ -57,4 +57,5 @@ La cantidad exacta de bytes que se van a copiar desde esa dirección
 Es la dirección donde empieza una tira de bytes
 
 ## apuntadores
+
 ## los modos de posición
