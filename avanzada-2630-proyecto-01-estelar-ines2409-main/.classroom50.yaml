@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "avanzada-2630"
+assignment: "proyecto-01-estelar"
+owner:
+  username: "ines2409"
+  id: 311019475
+  accepted_at: "2026-08-25T12:18:27Z"
+source:
+  owner: "Avanzada-2630-JAVERIANA"
+  owner_id: 314741945
+  repo: "proyecto-01-estelar-plantilla"
+  branch: "main"

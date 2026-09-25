@@ -1,0 +1,9 @@
+# Estos archivos van byte a byte y git no los debe tocar.
+#
+# datos/*.txt trae finales de linea de Windows a proposito (§4 del enunciado).
+# Sin esto, un checkout con core.autocrlf=true los reescribe y el ejercicio
+# deja de tener sentido.
+datos/*.txt    -text
+casos/*.guion  -text
+casos/*.bin    binary
+proyecto.pdf   binary

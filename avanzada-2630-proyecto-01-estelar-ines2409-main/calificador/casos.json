@@ -1,0 +1,504 @@
+{
+  "_": "Los casos de prueba del proyecto. Esto es lo que se corre en cada push.",
+  "formato": {
+    "largoNombre": 20,
+    "largoFecha": 19,
+    "tamMarca": 43,
+    "tamCabecera": 8,
+    "magia": "CELB",
+    "version": 1
+  },
+  "criterios": {
+    "compila": {
+      "emoji": "🔨",
+      "nombre": "Compila",
+      "tope": 0.5
+    },
+    "puzzles": {
+      "emoji": "📄",
+      "nombre": "Carga los puzzles",
+      "tope": 0.6
+    },
+    "juega": {
+      "emoji": "🎮",
+      "nombre": "Juega",
+      "tope": 0.9
+    },
+    "reglas": {
+      "emoji": "🔍",
+      "nombre": "Verifica las reglas",
+      "tope": 1.0
+    },
+    "bytes": {
+      "emoji": "💾",
+      "nombre": "Escribe el binario",
+      "tope": 0.8
+    },
+    "tabla": {
+      "emoji": "🏆",
+      "nombre": "Ordena el leaderboard",
+      "tope": 0.5
+    },
+    "memoria": {
+      "emoji": "🧹",
+      "nombre": "Memoria sana",
+      "tope": 0.4
+    },
+    "restricciones": {
+      "emoji": "🚫",
+      "nombre": "Restricciones",
+      "tope": 0.3
+    }
+  },
+  "_puzzles": "Salida de la opcion 1 (§4 y §5.1). Dos archivos distintos: quien imprima las lineas de memoria acierta uno y falla el otro. Si el \\r de los finales de linea se cuela, el nombre no cuadra.",
+  "puzzles": [
+    {
+      "nombre": "el archivo de siempre",
+      "guion": "00_carga",
+      "peso": 0.5,
+      "esperadas": [
+        "cargados=3",
+        "puzzle=Nebula Odyssey|6|6|9",
+        "puzzle=Cosmic Voyage|5|5|6",
+        "puzzle=Andor Prime|7|7|12"
+      ]
+    },
+    {
+      "nombre": "otro archivo, otras medidas",
+      "guion": "10_carga_alt",
+      "peso": 0.5,
+      "esperadas": [
+        "cargados=2",
+        "puzzle=Cinturon de Kuiper|5|6|7",
+        "puzzle=Faro de Antares|4|4|4"
+      ]
+    }
+  ],
+  "_juega": "estado=<jugando|ganado>|<capsulas>|<invalidas>|<activados>/<total>|<puntaje>, la linea del §5.3. Los primeros cuatro campos valen 'campos'; el puntaje vale 'puntos'.",
+  "juega": [
+    {
+      "nombre": "Nebula Odyssey de principio a fin",
+      "guion": "01_solucion",
+      "peso": 0.24,
+      "campos": 0.6,
+      "puntos": 0.4,
+      "estados": [
+        "jugando|0|0|0/9|0",
+        "jugando|1|0|2/9|148",
+        "jugando|2|0|3/9|296",
+        "jugando|3|0|4/9|444",
+        "jugando|4|0|6/9|592",
+        "jugando|5|0|7/9|740",
+        "ganado|6|0|9/9|888"
+      ],
+      "ganaste": "Nebula Odyssey|6|0|6|888"
+    },
+    {
+      "nombre": "Cosmic Voyage de principio a fin",
+      "guion": "02_solucion_chico",
+      "peso": 0.16,
+      "campos": 0.6,
+      "puntos": 0.4,
+      "estados": [
+        "jugando|0|0|0/6|0",
+        "jugando|1|0|1/6|148",
+        "jugando|2|0|4/6|296",
+        "jugando|3|0|5/6|444",
+        "ganado|4|0|6/6|592"
+      ],
+      "ganaste": "Cosmic Voyage|4|0|4|592"
+    },
+    {
+      "nombre": "retirar y explorar no rompen las cuentas",
+      "guion": "03_infracciones",
+      "peso": 0.24,
+      "campos": 0.6,
+      "puntos": 0.4,
+      "estados": [
+        "jugando|0|0|0/9|0",
+        "jugando|0|0|0/9|0",
+        "jugando|0|0|0/9|0",
+        "jugando|0|0|0/9|0",
+        "jugando|1|0|2/9|148",
+        "jugando|2|1|3/9|196",
+        "jugando|1|1|2/9|44",
+        "jugando|1|1|2/9|42"
+      ]
+    },
+    {
+      "nombre": "un cristal con dos capsulas al lado no queda activado",
+      "guion": "08_cristal_cargado",
+      "peso": 0.16,
+      "campos": 0.6,
+      "puntos": 0.4,
+      "estados": [
+        "jugando|0|0|0/9|0",
+        "jugando|1|0|2/9|148",
+        "jugando|2|0|2/9|296"
+      ]
+    },
+    {
+      "nombre": "el tablero que cuadra en los margenes pero no es solucion",
+      "guion": "09_casi_gana",
+      "peso": 0.2,
+      "campos": 0.6,
+      "puntos": 0.4,
+      "estados": [
+        "jugando|0|0|0/9|0",
+        "jugando|1|0|2/9|148",
+        "jugando|2|0|3/9|296",
+        "jugando|3|0|3/9|444",
+        "jugando|4|0|5/9|592",
+        "jugando|5|0|5/9|740",
+        "jugando|6|0|7/9|888"
+      ]
+    }
+  ],
+  "_reglas": "Cada aviso es una regla del §2. La secuencia de avisos de cada guion se compara COMPLETA y en orden contra avisosValidos: un aviso de mas tambien falla. Sin eso, un programa que imprima los seis siempre pasa todos los casos.",
+  "avisosValidos": [
+    "fuera",
+    "ocupada",
+    "vacia",
+    "separacion",
+    "fila",
+    "columna"
+  ],
+  "reglas": [
+    {
+      "nombre": "coordenada fuera del tablero",
+      "guion": "03_infracciones",
+      "avisos": [
+        "fuera",
+        "vacia",
+        "ocupada",
+        "separacion"
+      ],
+      "peso": 0.32
+    },
+    {
+      "nombre": "cupo de fila excedido",
+      "guion": "04_exceso_de_fila",
+      "avisos": [
+        "fila"
+      ],
+      "peso": 0.13
+    },
+    {
+      "nombre": "cupo de columna excedido",
+      "guion": "06_exceso_de_columna",
+      "avisos": [
+        "columna"
+      ],
+      "peso": 0.13
+    },
+    {
+      "nombre": "victoria de Nebula Odyssey",
+      "guion": "01_solucion",
+      "gana": true,
+      "peso": 0.13
+    },
+    {
+      "nombre": "victoria de Cosmic Voyage",
+      "guion": "02_solucion_chico",
+      "gana": true,
+      "peso": 0.13
+    },
+    {
+      "nombre": "filas y columnas cuadran, pero los cristales no",
+      "guion": "09_casi_gana",
+      "gana": false,
+      "peso": 0.16
+    }
+  ],
+  "_bytes": "previa: el leaderboard.bin que le dejamos al programa antes de correr. regiones: [nombre, inicio, fin, peso]. fechas: los 19 bytes que se revisan por patron y no por valor. pesoTamano: cuanto vale que el archivo pese lo que debe. Los pesos se normalizan solos, asi que no hay que hacerlos sumar 1.",
+  "bytes": [
+    {
+      "nombre": "leaderboard nuevo",
+      "guion": "02_solucion_chico",
+      "previa": null,
+      "peso": 0.45,
+      "tamano": 72,
+      "regiones": [
+        [
+          "la cabecera",
+          0,
+          8,
+          0.2
+        ],
+        [
+          "nombre del puzzle",
+          8,
+          28,
+          0.16
+        ],
+        [
+          "cantidad de jugadores",
+          28,
+          29,
+          0.1
+        ],
+        [
+          "nombre del jugador",
+          29,
+          49,
+          0.16
+        ],
+        [
+          "puntaje",
+          49,
+          53,
+          0.28
+        ]
+      ],
+      "fechas": [
+        [
+          53,
+          72,
+          0.1
+        ]
+      ],
+      "esperado": {
+        "puzzles": [
+          [
+            "Cosmic Voyage",
+            [
+              [
+                "Ana_Exploradora",
+                592,
+                null
+              ]
+            ]
+          ]
+        ]
+      },
+      "pesoTamano": 0.15
+    },
+    {
+      "nombre": "marca nueva dentro de un leaderboard que ya existia",
+      "guion": "01_solucion",
+      "previa": "05_tabla_desordenada.bin",
+      "peso": 0.55,
+      "tamano": 308,
+      "regiones": [
+        [
+          "la cabecera",
+          0,
+          8,
+          0.12
+        ],
+        [
+          "nombre del primer puzzle",
+          8,
+          28,
+          0.06
+        ],
+        [
+          "cantidad de jugadores del primer puzzle",
+          28,
+          29,
+          0.1
+        ],
+        [
+          "la marca de 980, intacta",
+          29,
+          72,
+          0.12
+        ],
+        [
+          "la marca nueva: nombre y puntaje",
+          72,
+          96,
+          0.2
+        ],
+        [
+          "las marcas viejas que quedan debajo",
+          115,
+          201,
+          0.14
+        ],
+        [
+          "el segundo puzzle, reordenado",
+          201,
+          308,
+          0.16
+        ]
+      ],
+      "fechas": [
+        [
+          96,
+          115,
+          0.1
+        ]
+      ],
+      "esperado": {
+        "puzzles": [
+          [
+            "Nebula Odyssey",
+            [
+              [
+                "Ana_Exploradora",
+                980,
+                "2026-03-15 14:30:26"
+              ],
+              [
+                "Ana_Exploradora",
+                888,
+                null
+              ],
+              [
+                "Capitan_Nova",
+                754,
+                "2026-03-16 18:45:12"
+              ],
+              [
+                "Nebula_Runner",
+                610,
+                "2026-03-14 22:10:05"
+              ]
+            ]
+          ],
+          [
+            "Cosmic Voyage",
+            [
+              [
+                "Stellar_Master",
+                866,
+                "2026-03-17 09:22:38"
+              ],
+              [
+                "Cosmic_Voyager",
+                402,
+                "2026-03-16 20:33:17"
+              ]
+            ]
+          ]
+        ]
+      },
+      "pesoTamano": 0.15
+    }
+  ],
+  "_tabla": "La opcion 3 (§6) sobre archivos que vienen desordenados a proposito, y sobre cabeceras torcidas. diagnostico: la linea tabla= que debe salir al arrancar (§6.2). La asimetria importa: una version desconocida se rechaza, una bandera desconocida se carga igual.",
+  "tabla": [
+    {
+      "nombre": "la tabla de siempre",
+      "guion": "07_solo_tabla",
+      "previa": "05_tabla_desordenada.bin",
+      "peso": 0.3,
+      "diagnostico": "correcta",
+      "marcas": [
+        "Nebula Odyssey|Ana_Exploradora|980|2026-03-15 14:30:26",
+        "Nebula Odyssey|Capitan_Nova|754|2026-03-16 18:45:12",
+        "Nebula Odyssey|Nebula_Runner|610|2026-03-14 22:10:05",
+        "Cosmic Voyage|Stellar_Master|866|2026-03-17 09:22:38",
+        "Cosmic Voyage|Cosmic_Voyager|402|2026-03-16 20:33:17"
+      ]
+    },
+    {
+      "nombre": "otra tabla, otros nombres",
+      "guion": "12_tabla_otra",
+      "previa": "11_tabla_otra.bin",
+      "peso": 0.3,
+      "diagnostico": "correcta",
+      "marcas": [
+        "Faro de Antares|Kuiper_Kid|902|2026-04-01 08:12:30",
+        "Faro de Antares|Zoe_Andoriana|388|2026-04-02 11:05:44",
+        "Cinturon de Kuiper|Mila_Ceres|731|2026-04-04 07:33:19",
+        "Cinturon de Kuiper|Zoe_Andoriana|640|2026-04-05 16:20:58",
+        "Cinturon de Kuiper|Bruno_Orbital|455|2026-04-03 19:47:02"
+      ]
+    },
+    {
+      "nombre": "bandera desconocida: se carga igual",
+      "guion": "13_solo_tabla",
+      "previa": "14_bandera_rara.bin",
+      "peso": 0.16,
+      "diagnostico": "correcta",
+      "marcas": [
+        "Nebula Odyssey|Ana_Exploradora|980|2026-03-15 14:30:26",
+        "Nebula Odyssey|Capitan_Nova|754|2026-03-16 18:45:12",
+        "Nebula Odyssey|Nebula_Runner|610|2026-03-14 22:10:05",
+        "Cosmic Voyage|Stellar_Master|866|2026-03-17 09:22:38",
+        "Cosmic Voyage|Cosmic_Voyager|402|2026-03-16 20:33:17"
+      ]
+    },
+    {
+      "nombre": "version futura: se rechaza",
+      "guion": "13_solo_tabla",
+      "previa": "13_version_futura.bin",
+      "peso": 0.12,
+      "diagnostico": "version 2 desconocida",
+      "marcas": []
+    },
+    {
+      "nombre": "firma incorrecta: se rechaza",
+      "guion": "13_solo_tabla",
+      "previa": "15_firma_rota.bin",
+      "peso": 0.12,
+      "diagnostico": "firma incorrecta",
+      "marcas": []
+    }
+  ],
+  "_memoria": "Dos medidas, las dos identicas en macOS y en GNU/Linux. asan: se recompila con -fsanitize=address y se corren los guiones; caza desbordes y uso despues de delete. fugas: se enlaza calificador/fugas.cpp, que cuenta los arreglos pedidos con new[] contra los devueltos con delete[].",
+  "memoria": {
+    "guiones": [
+      "01_solucion",
+      "03_infracciones"
+    ],
+    "previa": "05_tabla_desordenada.bin",
+    "pesos": {
+      "asan": 0.5,
+      "fugas": 0.5
+    }
+  },
+  "_revisar": "Posible volcado de una estructura al archivo. NO descalifica solo: ningun patron distingue de forma fiable sizeof(Marca) de sizeof(uint8_t), y leer un campo suelto con &campo y sizeof es legitimo y es la ruta mas natural con ifstream. Lo que si delata un volcado de verdad es el criterio 💾, porque el relleno entre campos no cuadra con el formato del §6. Esto queda como aviso para que el profesor y la monitora miren esas lineas.",
+  "revisar": [
+    [
+      "\\.(?:write|read)\\s*\\([^;]*?&\\s*[A-Za-z_]\\w*[^;]*?,\\s*sizeof",
+      "write/read de una estructura entera"
+    ],
+    [
+      "\\bmem(?:cpy|move)\\s*\\([^;]*?&\\s*[A-Za-z_]\\w*[^;]*?,\\s*sizeof",
+      "memcpy de una estructura entera"
+    ]
+  ],
+  "prohibido": [
+    [
+      "\\bstd::(?:vector|map|set|list|deque|array)\\b",
+      "contenedor de la biblioteca",
+      0.1
+    ],
+    [
+      "\\bstd::sort\\b",
+      "std::sort (el orden se hace a mano)",
+      0.1
+    ],
+    [
+      "^\\s*class\\s+[A-Za-z_]",
+      "class",
+      0.1
+    ],
+    [
+      "^\\s*template\\s*<",
+      "plantilla propia",
+      0.1
+    ],
+    [
+      "\\b(?:malloc|calloc|realloc|free)\\s*\\(",
+      "malloc/free (en C++ es new/delete)",
+      0.1
+    ]
+  ],
+  "_exigido": "Al reves que lo prohibido: esto TIENE que aparecer. El tablero no cabe en un arreglo de tamano fijo porque el puzzle trae sus medidas en el archivo.",
+  "exigido": [
+    [
+      "\\bnew\\b\\s*[A-Za-z_]",
+      "memoria pedida con new",
+      0.1
+    ],
+    [
+      "\\bdelete\\s*\\[\\s*\\]",
+      "memoria devuelta con delete[]",
+      0.1
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+estelar
+*.o
+*.bin
+!casos/*.bin
+*.typ
+.vscode/
+.DS_Store
+__pycache__/
