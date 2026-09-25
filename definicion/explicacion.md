@@ -66,10 +66,12 @@ para iterar sobre elementos en matrices u otras estructuras de datos.
 
 - & El ampersand: es un operador de C++ y es comúnmente utilizado para los punteros. Este operador nos permite obtener la dirección de memoria de una variable cualquiera y es justo esto (la dirección en memoria) lo que utilizan los punteros para referenciar valores.
 
-- ** El asterisco es, por decirlo de alguna forma, el operador por excelencia de los punteros. SU utilidad radica en que si el valor de dicho apuntador corresponde a una dirección de memoria, el asterisco nos permite resolverla y acceder al valor almacenado allí. 
+- * El asterisco es, por decirlo de alguna forma, el operador por excelencia de los punteros. SU utilidad radica en que si el valor de dicho apuntador corresponde a una dirección de memoria, el asterisco nos permite resolverla y acceder al valor almacenado allí.
 
-Un apuntador es únicamente una dirección de memoria (un número) y el asterisco es el que hace la magia de obtener el valor referenciado por dicha dirección.
-
+- *
+- Un apuntador es únicamente una dirección de memoria (un número) y el asterisco es el que hace la magia de obtener el valor referenciado por dicha dirección.
+-  -> se usa como equivalente simplificiado de (*puntero). miembro 
+- int ** guarda informacion de otro apuntador  
 ## explicar
 
 - Comportamiento de strtok: Divide una cadena reemplazando los delimitadores directamente por caracteres '\0', por lo que altera permanentemente la cadena de entrada y no debe usarse sobre literales de solo lectura.
